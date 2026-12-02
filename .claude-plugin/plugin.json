@@ -1,0 +1,10 @@
+{
+  "name": "fileport",
+  "version": "1.0.0",
+  "description": "Upload files and folders with Fileport and get a link that works at once",
+  "author": { "name": "Fileport", "url": "https://fileport.io" },
+  "homepage": "https://fileport.io/api",
+  "repository": "https://github.com/fileport/cli",
+  "license": "MIT",
+  "keywords": ["upload", "file transfer", "large files", "share files"]
+}

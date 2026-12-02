@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fileport": {
+      "command": "npx",
+      "args": ["-y", "@fileport/cli", "mcp"],
+      "env": { "FILEPORT_API_KEY": "${FILEPORT_API_KEY:-}" }
+    }
+  }
+}

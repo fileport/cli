@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.fileport/fileport",
+  "title": "Fileport",
+  "description": "Upload files and folders from your computer and get a link that works at once.",
+  "websiteUrl": "https://fileport.io/api",
+  "repository": {
+    "url": "https://github.com/fileport/cli",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@fileport/cli",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "packageArguments": [{ "type": "positional", "value": "mcp" }],
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "FILEPORT_API_KEY",
+          "description": "Your API key, from API in your Fileport account",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@fileport/cli",
+  "version": "1.0.0",
+  "description": "Upload large files to Fileport from your terminal, your code and your AI assistant",
+  "keywords": [
+    "fileport",
+    "upload",
+    "file transfer",
+    "large files",
+    "share files",
+    "cli",
+    "mcp"
+  ],
+  "homepage": "https://fileport.io/api",
+  "bugs": "https://fileport.io/support",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fileport/cli.git"
+  },
+  "license": "MIT",
+  "author": "Fileport (https://fileport.io)",
+  "type": "module",
+  "bin": {
+    "fileport": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "mcpName": "io.fileport/fileport",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test dist/test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.5",
+    "typescript": "^7.0.2"
+  }
+}

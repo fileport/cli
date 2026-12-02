@@ -1,0 +1,52 @@
+# On a v* tag: tests, then npm with provenance through npm's trusted publishing, then the MCP Registry entry. Run by
+# hand, it publishes the registry entry alone, as the first version goes to npm by hand
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install
+      - run: npm test
+      - name: Check the tag names the package's version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm publish --provenance --access public
+
+  registry:
+    needs: npm
+    # Runs when npm was skipped too, on a run by hand
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Publish to the MCP Registry
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: |
+          node -e "
+            const fs = require('fs')
+            const server = JSON.parse(fs.readFileSync('server.json', 'utf8'))
+            server.version = server.packages[0].version = require('./package.json').version
+            fs.writeFileSync('server.json', JSON.stringify(server, null, 2) + '\n')
+          "
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher login dns --domain fileport.io --private-key "$MCP_PRIVATE_KEY"
+          ./mcp-publisher publish
