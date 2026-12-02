@@ -55,6 +55,8 @@ fileport login
 
 `fileport mcp` connects Fileport to assistants that use MCP. Ask yours to send a folder with Fileport, and it answers with the link.
 
+Give your assistant an Upload Only key, so it can't see or delete your uploads.
+
 Claude Code:
 
 ```

@@ -5,6 +5,9 @@ export const VERSION = packageVersion()
 
 export const USER_AGENT = `fileport-cli/${VERSION}`
 
+// The MCP server's calls, which Fileport counts apart from the CLI's
+export const MCP_USER_AGENT = `${USER_AGENT} (mcp)`
+
 function packageVersion(): string {
   for (const path of ['../package.json', '../../package.json']) {
     try {

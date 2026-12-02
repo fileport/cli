@@ -1,7 +1,7 @@
 import { Client, FileportError } from '../client.js'
 import { KEYS_PAGE, apiUrl, findKey } from '../config.js'
 import { formatBytes } from '../format.js'
-import { VERSION } from '../version.js'
+import { MCP_USER_AGENT, VERSION } from '../version.js'
 import { TOOLS } from './tools.js'
 
 // MCP's JSON-RPC for both kinds of client. A 2026-07-28 client names its version in each request's _meta, with no
@@ -134,7 +134,7 @@ export class McpServer {
 
       const args = params.arguments && typeof params.arguments === 'object' ? params.arguments : {}
       const structured = await run(args, {
-        client: new Client(key, apiUrl()),
+        client: new Client(key, apiUrl(), MCP_USER_AGENT),
         signal: controller.signal,
         onProgress: this.progress(params._meta?.progressToken),
       })

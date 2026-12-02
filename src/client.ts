@@ -103,10 +103,12 @@ const MAX_WAIT = 60_000
 export class Client {
   key: string
   base: string
+  agent: string
 
-  constructor(key: string, base: string) {
+  constructor(key: string, base: string, agent = USER_AGENT) {
     this.key = key
     this.base = base
+    this.agent = agent
   }
 
   async call<T>(method: string, path: string, options: CallOptions = {}): Promise<T> {
@@ -125,7 +127,7 @@ export class Client {
           headers: {
             authorization: `Bearer ${this.key}`,
             accept: 'application/json',
-            'user-agent': USER_AGENT,
+            'user-agent': this.agent,
             ...(body === undefined ? {} : { 'content-type': 'application/json' }),
             ...headers,
           },

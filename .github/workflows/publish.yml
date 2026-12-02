@@ -9,12 +9,14 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   npm:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -37,6 +39,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
       - name: Publish to the MCP Registry
         env:
           MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
@@ -47,6 +52,7 @@ jobs:
             server.version = server.packages[0].version = require('./package.json').version
             fs.writeFileSync('server.json', JSON.stringify(server, null, 2) + '\n')
           "
-          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
-          ./mcp-publisher login dns --domain fileport.io --private-key "$MCP_PRIVATE_KEY"
-          ./mcp-publisher publish
+          # Go checks the module against its checksum database
+          GOBIN="$PWD" go install github.com/modelcontextprotocol/registry/cmd/publisher@v1.8.21
+          ./publisher login dns --domain fileport.io --private-key "$MCP_PRIVATE_KEY"
+          ./publisher publish
